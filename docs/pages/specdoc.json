@@ -1,0 +1,26 @@
+{
+  "coverage": {
+    "src": ["fastify.js", "lib", "fastify.d.ts", "types", "build"],
+    "ignore": []
+  },
+  "rules": ["CLAUDE.md"],
+  "project": {
+    "about": "Fastify: a fast, low overhead web framework for Node.js (plugins with encapsulation, hooks, JSON Schema validation and serialization)."
+  },
+  "areas": {
+    "entry": { "folders": ["fastify.js"], "purpose": "The factory: builds one instance from options, wires router, server, avvio, hooks, schemas and the public API." },
+    "routing": { "folders": ["lib/route.js", "lib/head-route.js", "lib/four-oh-four.js", "lib/context.js"], "purpose": "Route registration on find-my-way, the per-route Context, generated HEAD routes, the 404 router, and the per-request entry point." },
+    "lifecycle": { "folders": ["lib/handle-request.js", "lib/hooks.js", "lib/wrap-thenable.js"], "purpose": "The request lifecycle after routing: hook storage and runners, body parsing dispatch, validation, the handler call, promise handling." },
+    "reply": { "folders": ["lib/reply.js", "lib/request.js", "lib/error-handler.js", "lib/error-status.js", "lib/error-serializer.js"], "purpose": "The Request and Reply objects, sending payloads, and the error handler chain." },
+    "parsing": { "folders": ["lib/content-type-parser.js", "lib/content-type.js"], "purpose": "Content-Type header parsing and the body parsers chosen from it." },
+    "schemas": { "folders": ["lib/validation.js", "lib/schemas.js", "lib/schema-controller.js"], "purpose": "Shared schemas, validator and serializer compilers, request validation and response serializer lookup." },
+    "plugins": { "folders": ["lib/plugin-override.js", "lib/plugin-utils.js", "lib/decorate.js"], "purpose": "Encapsulation (a child instance per plugin), plugin metadata checks, and decorators." },
+    "server": { "folders": ["lib/server.js", "lib/noop-set.js", "lib/initial-config-validation.js", "lib/config-validator.js"], "purpose": "The Node.js HTTP/HTTPS/HTTP2 server, listen, and the validated initial configuration with its defaults." },
+    "logging": { "folders": ["lib/logger-factory.js", "lib/logger-pino.js", "lib/log-controller.js", "lib/req-id-gen-factory.js"], "purpose": "Logger creation (pino or none), per-request child loggers, the LogController for internal log lines, request ids." },
+    "shared": { "folders": ["lib/symbols.js", "lib/errors.js", "lib/warnings.js"], "purpose": "Symbols for internal state, FST_ERR_* error constructors, process warnings." },
+    "types": { "folders": ["fastify.d.ts", "types"], "purpose": "Hand-written TypeScript declarations for the public API." },
+    "build": { "folders": ["build", "integration", "scripts", "examples"], "purpose": "Code generators for the two generated lib files, version sync, the curl smoke test, repo scripts and runnable examples." },
+    "test": { "folders": ["test"], "purpose": "Unit tests (borp over node:test), internals tests, type tests (tstyche), bundler and ESM checks." }
+  },
+  "entries": ["fastify.js"]
+}
